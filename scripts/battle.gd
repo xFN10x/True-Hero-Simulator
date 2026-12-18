@@ -535,41 +535,41 @@ func attack() -> void:
 			
 			var dur = 0.25
 			var spe = 13
+			spawnArrow(spe, ArrowBullet.Direction.LEFT) #
+			await get_tree().create_timer(dur).timeout
+			
 			spawnArrow(spe, ArrowBullet.Direction.RIGHT)
 			await get_tree().create_timer(dur).timeout
 			
-			spawnArrow(spe, ArrowBullet.Direction.LEFT)
+			for i in range(2):
+				spawnArrow(spe, ArrowBullet.Direction.LEFT) #
+				await get_tree().create_timer(dur - 0.1).timeout
+			
+			for i in range(2):
+				spawnArrow(spe, ArrowBullet.Direction.RIGHT)
+				await get_tree().create_timer(dur).timeout
+				
+			spawnArrow(spe, ArrowBullet.Direction.LEFT) #
 			await get_tree().create_timer(dur).timeout
 			
 			for i in range(2):
 				spawnArrow(spe, ArrowBullet.Direction.RIGHT)
 				await get_tree().create_timer(dur - 0.1).timeout
-			
-			for i in range(2):
-				spawnArrow(spe, ArrowBullet.Direction.LEFT)
-				await get_tree().create_timer(dur).timeout
-				
-			spawnArrow(spe, ArrowBullet.Direction.RIGHT)
-			await get_tree().create_timer(dur).timeout
-			
-			for i in range(2):
-				spawnArrow(spe, ArrowBullet.Direction.LEFT)
-				await get_tree().create_timer(dur - 0.1).timeout
 			pass
 			
-			spawnArrow(spe, ArrowBullet.Direction.RIGHT)
-			await get_tree().create_timer(dur).timeout
-			
-			spawnArrow(spe, ArrowBullet.Direction.LEFT)
+			spawnArrow(spe, ArrowBullet.Direction.LEFT) #
 			await get_tree().create_timer(dur).timeout
 			
 			spawnArrow(spe, ArrowBullet.Direction.RIGHT)
 			await get_tree().create_timer(dur).timeout
 			
-			spawnArrow(spe, ArrowBullet.Direction.LEFT)
+			spawnArrow(spe, ArrowBullet.Direction.LEFT) #
 			await get_tree().create_timer(dur).timeout
 			
 			spawnArrow(spe, ArrowBullet.Direction.RIGHT)
+			await get_tree().create_timer(dur).timeout
+			
+			spawnArrow(spe, ArrowBullet.Direction.LEFT) #
 			await get_tree().create_timer(dur).timeout
 		3:
 			await greensoul()
@@ -594,8 +594,9 @@ func attack() -> void:
 			for i in range(6*2):
 				spawnGroundArrow()
 				await get_tree().create_timer(.5).timeout
+			await get_tree().create_timer(.6).timeout
 			spearChange()
-			await get_tree().create_timer(2).timeout
+			await get_tree().create_timer(1).timeout
 		6:
 			await greensoul()
 			var vertSpeed = 8
